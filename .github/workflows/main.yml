@@ -14,6 +14,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}
+    env:
+      # Ruby 4.1 の precompiled gem（rinku 等）は ABI 不一致になることがあるためソースビルドする
+      BUNDLE_FORCE_RUBY_PLATFORM: "true"
     strategy:
       matrix:
         ruby:
@@ -29,6 +32,7 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
+          cache-version: 1
 
       - name: Run the default task
         run: bundle exec rake
