@@ -14,9 +14,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}
-    env:
-      # Ruby 4.1 の precompiled gem（rinku 等）は ABI 不一致になることがあるためソースビルドする
-      BUNDLE_FORCE_RUBY_PLATFORM: "true"
     strategy:
       matrix:
         ruby:
