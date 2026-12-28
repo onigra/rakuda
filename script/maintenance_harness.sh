@@ -7,8 +7,6 @@ BLOG_ROOT="${BLOG_ROOT:-$HOME/src/github.com/onigra/onigra.github.io}"
 WORKFLOW_FILE="$RAKUDA_ROOT/.github/workflows/main.yml"
 HARNESS_BUILD_DEST=""
 SKIP_RUBY_CHECK=0
-SKIP_BUNDLE_UPDATE=0
-RUN_BUNDLE_UPDATE=1
 
 log() { printf 'HARNESS %s\n' "$*"; }
 fail() { log "FAIL $*"; exit 1; }
@@ -23,11 +21,14 @@ trap cleanup EXIT
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --skip-ruby-check) SKIP_RUBY_CHECK=1 ;;
-    --skip-bundle-update) RUN_BUNDLE_UPDATE=0 ;;
     --rakuda-root) RAKUDA_ROOT="$2"; WORKFLOW_FILE="$RAKUDA_ROOT/.github/workflows/main.yml"; shift ;;
     --blog-root) BLOG_ROOT="$2"; shift ;;
     -h|--help)
-      sed -n '2,8p' "$0"
+      cat <<'EOF'
+Usage: maintenance_harness.sh [--skip-ruby-check] [--rakuda-root PATH] [--blog-root PATH]
+
+Runs: (1) Ruby version check (optional skip) (2) bundle update (3) rake (4) onigra.github.io build.
+EOF
       exit 0
       ;;
     *) fail "unknown arg: $1" ;;
@@ -84,11 +85,6 @@ step_ruby_check() {
 }
 
 step_bundle_update() {
-  if [[ "$RUN_BUNDLE_UPDATE" -eq 0 ]]; then
-    log "SKIP bundle-update"
-    return 0
-  fi
-
   log "STEP 2 bundle-update"
   local lock_before lock_after
   lock_before="$(cksum "$RAKUDA_ROOT/Gemfile.lock" | awk '{print $1}')"
