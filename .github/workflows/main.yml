@@ -28,11 +28,10 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@34b365e28889910762d133d1a8960f583cae8358 # v1.353.0
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
-          cache-version: 1
 
       - name: Run the default task
         run: bundle exec rake
