@@ -1,5 +1,5 @@
 module Rakuda
-  module Models
+  module Content
     class Post < Data
       def self.new: (
         title: String,

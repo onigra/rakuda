@@ -2,7 +2,7 @@ module Rakuda
   module Generators
     class Home
       @config: Config
-      @posts: Array[Models::Post]
+      @posts: Array[Content::Post]
       @renderer: TemplateRenderer
       @markdown: markdown
       @site: SiteContext::site_hash
@@ -10,7 +10,7 @@ module Rakuda
 
       def initialize: (
         config: Config,
-        posts: Array[Models::Post],
+        posts: Array[Content::Post],
         renderer: TemplateRenderer,
         markdown: markdown
       ) -> void
@@ -20,7 +20,7 @@ module Rakuda
       private
 
       def build_paginator: (Array[Paginator::PaginatedPage] paginated, Paginator::PaginatedPage current_page) -> Hash[Symbol, untyped]
-      def post_to_list_hash: (Models::Post post) -> Hash[Symbol, untyped]
+      def post_to_list_hash: (Content::Post post) -> Hash[Symbol, untyped]
     end
   end
 end

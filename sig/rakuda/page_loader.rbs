@@ -1,9 +1,0 @@
-module Rakuda
-  class PageLoader
-    def self.load: (String source_dir, Config config) -> Array[Models::Page]
-
-    private
-
-    def self.build: (String path, Config config) -> Models::Page
-  end
-end

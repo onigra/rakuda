@@ -1,11 +1,11 @@
 module Rakuda
-  module Models
+  module Content
     class Page < Data
       def self.new: (
         title: String,
         url: String,
         body: String,
-        date: (Time | nil),
+        date: Time?,
         summary: String,
         has_more: bool,
         content: nil

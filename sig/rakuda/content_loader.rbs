@@ -1,5 +1,0 @@
-module Rakuda
-  class ContentLoader
-    def self.load: (String source_dir, Config config) -> Models::Contents
-  end
-end

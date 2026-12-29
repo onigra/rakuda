@@ -2,14 +2,14 @@ module Rakuda
   module Generators
     class Page
       @config: Config
-      @page: Models::Page
+      @page: Content::Page
       @renderer: TemplateRenderer
       @markdown: markdown
       @site: SiteContext::site_hash
 
       def initialize: (
         config: Config,
-        page: Models::Page,
+        page: Content::Page,
         renderer: TemplateRenderer,
         markdown: markdown
       ) -> void

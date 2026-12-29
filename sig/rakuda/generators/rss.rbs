@@ -2,13 +2,13 @@ module Rakuda
   module Generators
     class Rss
       @config: Config
-      @posts: Array[Models::Post]
+      @posts: Array[Content::Post]
       @renderer: TemplateRenderer
       @site: SiteContext::site_hash
 
       def initialize: (
         config: Config,
-        posts: Array[Models::Post],
+        posts: Array[Content::Post],
         renderer: TemplateRenderer
       ) -> void
 

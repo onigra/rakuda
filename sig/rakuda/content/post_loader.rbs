@@ -1,0 +1,20 @@
+module Rakuda
+  module Content
+    class PostLoader
+      DEFAULT_PERMALINK_POST: String
+
+      @source_dir: String
+      @config: Config
+      @url_gen: UrlGenerator
+
+      def self.load: (String source_dir, Config config) -> Array[Post]
+
+      def initialize: (String source_dir, Config config) -> void
+      def load: () -> Array[Post]
+
+      private
+
+      def build: (String path) -> Post
+    end
+  end
+end

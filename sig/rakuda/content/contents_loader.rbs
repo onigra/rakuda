@@ -1,0 +1,7 @@
+module Rakuda
+  module Content
+    class ContentsLoader
+      def self.load: (String source_dir, Config config) -> Contents
+    end
+  end
+end

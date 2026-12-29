@@ -1,0 +1,10 @@
+module Rakuda
+  module Content
+    class Contents < Data
+      def self.new: (posts: Array[Post], pages: Array[Page]) -> Contents
+      def initialize: (posts: Array[Post], pages: Array[Page]) -> void
+      def posts: () -> Array[Post]
+      def pages: () -> Array[Page]
+    end
+  end
+end

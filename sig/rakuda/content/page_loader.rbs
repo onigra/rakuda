@@ -1,0 +1,11 @@
+module Rakuda
+  module Content
+    class PageLoader
+      def self.load: (String source_dir, Config config) -> Array[Page]
+
+      private
+
+      def self.build: (String path, Config config) -> Page
+    end
+  end
+end
