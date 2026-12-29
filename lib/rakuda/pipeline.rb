@@ -24,21 +24,21 @@ module Rakuda
     #: @rbs return: Void
     def run
       config = Config.load(File.join(@source, "site.yml"))
-      loaded = Content::ContentsLoader.load(@source, config)
+      contents = Content::ContentsLoader.load(@source, config)
       writer = OutputWriter.new(@destination)
       renderer = TemplateRenderer.new(File.join(@source, "layouts"))
       markdown = MarkdownRenderer
 
       pages = [] #: Array[Hash[Symbol, String]]
-      pages.concat Generators::Post.new(config:, posts: loaded.posts, renderer:, markdown:).generate
-      pages.concat Generators::Home.new(config:, posts: loaded.posts, renderer:, markdown:).generate
-      pages.concat Generators::Section.new(config:, posts: loaded.posts, renderer:, markdown:).generate
-      loaded.pages.each do |page|
+      pages.concat Generators::Post.new(config:, posts: contents.posts, renderer:, markdown:).generate
+      pages.concat Generators::Home.new(config:, posts: contents.posts, renderer:, markdown:).generate
+      pages.concat Generators::Section.new(config:, posts: contents.posts, renderer:, markdown:).generate
+      contents.pages.each do |page|
         pages << Generators::Page.new(config:, page:, renderer:, markdown:).generate
       end
 
       pages.each { |p| writer.write_page(p[:url], p[:content]) }
-      writer.write_file("index.xml", Generators::Rss.new(config:, posts: loaded.posts, renderer:).generate)
+      writer.write_file("index.xml", Generators::Rss.new(config:, posts: contents.posts, renderer:).generate)
       writer.write_file("robots.txt", Generators::Robots.new(config:).generate)
       writer.copy_static(File.join(@source, "static"))
     end
