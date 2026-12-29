@@ -2,7 +2,7 @@
 
 require "test_helper"
 require "rakuda/generators/page"
-require "rakuda/page_loader"
+require "rakuda/content/page_loader"
 
 class TestPageGenerator < Test::Unit::TestCase
   def setup
@@ -14,7 +14,7 @@ class TestPageGenerator < Test::Unit::TestCase
 
   def test_renders_static_page
     # Given
-    page = Rakuda::PageLoader.load(@root, @config).first
+    page = Rakuda::Content::PageLoader.load(@root, @config).first
 
     # When
     result = Rakuda::Generators::Page.new(

@@ -20,7 +20,7 @@ module Factories
         has_more: false
       }
 
-      Rakuda::Models::Post.new(**defaults.merge(overrides))
+      Rakuda::Content::Post.new(**defaults.merge(overrides))
     end
   end
 end

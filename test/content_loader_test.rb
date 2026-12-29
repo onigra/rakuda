@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
-require "rakuda/content_loader"
+require "rakuda/content/contents_loader"
 require "rakuda/config"
 
 class TestContentLoader < Test::Unit::TestCase
@@ -12,7 +12,7 @@ class TestContentLoader < Test::Unit::TestCase
 
   def test_loads_posts
     # When
-    result = Rakuda::ContentLoader.load(@root, @config)
+    result = Rakuda::Content::ContentsLoader.load(@root, @config)
 
     # Then
     assert_equal 1, result.posts.size
@@ -20,7 +20,7 @@ class TestContentLoader < Test::Unit::TestCase
 
   def test_builds_post_url_and_summary
     # Given
-    result = Rakuda::ContentLoader.load(@root, @config)
+    result = Rakuda::Content::ContentsLoader.load(@root, @config)
 
     # When
     post = result.posts.first
@@ -34,7 +34,7 @@ class TestContentLoader < Test::Unit::TestCase
 
   def test_loads_pages
     # When
-    result = Rakuda::ContentLoader.load(@root, @config)
+    result = Rakuda::Content::ContentsLoader.load(@root, @config)
 
     # Then
     assert_equal 1, result.pages.size
