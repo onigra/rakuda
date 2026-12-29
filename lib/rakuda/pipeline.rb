@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "output_writer"
+require_relative "content/contents_loader"
 require_relative "template_renderer"
 require_relative "markdown_renderer"
 require_relative "generators/page"
@@ -23,7 +24,7 @@ module Rakuda
     #: @rbs return: Void
     def run
       config = Config.load(File.join(@source, "site.yml"))
-      loaded = ContentLoader.load(@source, config)
+      loaded = Content::ContentsLoader.load(@source, config)
       writer = OutputWriter.new(@destination)
       renderer = TemplateRenderer.new(File.join(@source, "layouts"))
       markdown = MarkdownRenderer

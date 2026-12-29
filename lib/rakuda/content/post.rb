@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Rakuda
-  module Models
+  module Content
     Post = Data.define(:title, :slug, :date, :draft, :body, :url, :summary, :has_more)
   end
 end
